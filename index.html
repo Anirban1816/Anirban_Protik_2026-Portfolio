@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anirban Protik — Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo"> Anirban<span>Protik</span></a>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero-section">
+
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1>Anirban Protik</h1>
+      <p class="hero-description">I am learning <span class="highlight">MERN Stack Development</span>.<br>Passionate
+        about building modern web applications with MongoDB, Express.js, React & Node.js.</p>
+      <button class="btn-learn-more" onclick="document.getElementById('learn-more-modal').classList.add('show')">Learn
+        More</button>
+    </div>
+  </section>
+
+  <div id="learn-more-modal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close"
+        onclick="document.getElementById('learn-more-modal').classList.remove('show')">✕</button>
+      <h2>MERN Stack Developer Roadmap</h2>
+      <p><strong>MongoDB</strong> — A NoSQL database used to store application data in flexible, JSON-like documents.
+        Perfect for scalable, data-driven applications.</p>
+      <p><strong>Express.js</strong> — A lightweight backend framework for Node.js that simplifies building RESTful APIs
+        and handling HTTP requests effortlessly.</p>
+      <p><strong>React.js</strong> — A powerful front-end JavaScript library for building fast, interactive, and
+        component-based user interfaces.</p>
+      <p><strong>Node.js</strong> — A runtime environment that lets you run JavaScript on the server side, enabling
+        full-stack JavaScript development.</p>
+      <p class="modal-note">Together, the MERN stack empowers developers to build complete, production-ready web
+        applications using a single language — <strong>JavaScript</strong> — across the entire stack.</p>
+    </div>
+  </div>
+
+  <section id="about" class="about-section">
+    <h2>About Me</h2>
+    <div class="about-container">
+      <div class="about-text">
+        <p>
+          Hi there! I'm <strong>Anirban Protik</strong>, a passionate and dedicated web development enthusiast from
+          Bangladesh.
+          I am currently on an exciting journey to master the <strong>MERN Stack</strong> — MongoDB, Express.js, React,
+          and Node.js —
+          so I can build full-stack, production-grade web applications from scratch.
+        </p>
+        <p>
+          My journey began with learning the core fundamentals of <strong>HTML, CSS, and JavaScript</strong>.
+          I believe in writing clean, semantic, and well-structured code. Every day I challenge myself
+          to learn something new and push my limits as a developer.
+        </p>
+        <p>
+          Beyond coding, I love exploring new technologies, solving problems, and collaborating with
+          like-minded people. My ultimate goal is to become a skilled full-stack developer who can
+          turn creative ideas into impactful digital solutions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="skills-section">
+    <h2>My Skills</h2>
+    <div class="skills-container">
+      <ul>
+        <li>
+          <span class="skill-icon">🟧</span>
+          <span class="skill-name">HTML</span>
+          <span class="skill-bar"><span class="skill-fill" style="width: 90%;"></span></span>
+        </li>
+        <li>
+          <span class="skill-icon">🟦</span>
+          <span class="skill-name">CSS</span>
+          <span class="skill-bar"><span class="skill-fill" style="width: 85%;"></span></span>
+        </li>
+        <li>
+          <span class="skill-icon">🟨</span>
+          <span class="skill-name">JavaScript</span>
+          <span class="skill-bar"><span class="skill-fill" style="width: 75%;"></span></span>
+        </li>
+        <li>
+          <span class="skill-icon">⚛️</span>
+          <span class="skill-name">React <span class="coming-soon">Coming Soon</span></span>
+          <span class="skill-bar"><span class="skill-fill coming" style="width: 20%;"></span></span>
+        </li>
+        <li>
+          <span class="skill-icon">🟩</span>
+          <span class="skill-name">Node.js <span class="coming-soon">Coming Soon</span></span>
+          <span class="skill-bar"><span class="skill-fill coming" style="width: 15%;"></span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <h2>Contact Me</h2>
+    <div class="contact-container">
+      <div class="contact-card">
+        <span class="contact-icon">👤</span>
+        <p><strong>Name:</strong> Anirban Protik</p>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">📧</span>
+        <p><strong>Email:</strong> anirbanprotik@gmail.com</p>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">📱</span>
+        <p><strong>Phone:</strong> +880 1843709899</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 All Rights Reserved.</p>
+  </footer>
+
+  <script>
+
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+
+    document.getElementById('learn-more-modal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        this.classList.remove('show');
+      }
+    });
+
+
+    const skillsSection = document.querySelector('.skills-section');
+    const skillFills = document.querySelectorAll('.skill-fill');
+    let animated = false;
+
+    function animateSkills() {
+      const rect = skillsSection.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100 && !animated) {
+        animated = true;
+        skillFills.forEach(fill => {
+          const targetWidth = fill.style.width;
+          fill.style.width = '0%';
+          setTimeout(() => {
+            fill.style.width = targetWidth;
+          }, 200);
+        });
+      }
+    }
+    window.addEventListener('scroll', animateSkills);
+
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('nav a');
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>
